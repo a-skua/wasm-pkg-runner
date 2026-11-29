@@ -284,5 +284,25 @@ export function resolvePackage(
         }
       }
       return none();
-    }).unwrap(() => ({}));
+    }).unwrap(() => fallbackPackage(name));
+}
+
+/**
+ * Build a package config from the name itself when it is not found in config.
+ *
+ * - Local file path (`*.wasm`, `/...`, `./...`, `../...`) → `{ path }`
+ * - OCI reference (contains `/`, e.g. `ghcr.io/a-skua/example:0.1.0`) → `{ reference }`
+ * - Otherwise → `{}`
+ */
+function fallbackPackage(name: string): PackageConfig {
+  if (
+    name.endsWith(".wasm") || name.startsWith("/") || name.startsWith("./") ||
+    name.startsWith("../")
+  ) {
+    return { path: name as WasmFilePathName };
+  }
+  if (name.includes("/")) {
+    return { reference: name as WasmReferenceName };
+  }
+  return {};
 }
