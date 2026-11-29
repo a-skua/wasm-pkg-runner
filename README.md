@@ -20,7 +20,7 @@ components with preconfigured WASI options.
 From [JSR](https://jsr.io/@askua/wasm-pkg-runner):
 
 ```bash
-deno install -g -A -n wa jsr:@askua/wasm-pkg-runner
+deno install -g -n=wa -NERW=$HOME/.config/wasm-pkg-runner,$HOME/.cache/wasm-pkg-runner --allow-run=git,wkg,wasmtime,$EDITOR jsr:@askua/wasm-pkg-runner
 ```
 
 From local source:
